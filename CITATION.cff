@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the paper and accompanying formalization."
+title: "How concentrated can a secure Blotto lottery be? Two integer battlefields, restricted menus and finite randomization"
+authors:
+  - family-names: Patel
+    given-names: Ronak
+    affiliation: Avon Labs
+version: 1.0.0
+license:
+  - MIT
+  - CC-BY-4.0

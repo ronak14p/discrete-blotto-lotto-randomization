@@ -1,0 +1,11 @@
+ℹ [961/962] Built Blotto (1.3s)
+info: Blotto.lean:268:0: 'Blotto.window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blotto.lean:269:0: 'Blotto.payoff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blotto.lean:270:0: 'Blotto.rank_security' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blotto.lean:271:0: 'Blotto.grid_attain' depends on axioms: [propext, Quot.sound]
+info: Blotto.lean:272:0: 'Blotto.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blotto.lean:273:0: 'Blotto.full_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blotto.lean:274:0: 'Blotto.ticket_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blotto.lean:275:0: 'Blotto.ticket_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blotto.lean:276:0: 'Blotto.ticket_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (962 jobs).

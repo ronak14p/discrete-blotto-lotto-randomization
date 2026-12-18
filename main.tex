@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\G}{G}
+\title{How concentrated can a secure Blotto lottery be?\\[4pt]
+\large Two integer battlefields, restricted menus and finite randomization}
+\author{Ronak Patel\\ \small Avon Labs}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each attainable security level in a two-field integer Blotto game with
+ties awarded to the larger army, we construct one lottery maximizing
+every sum of the $k$ largest probabilities simultaneously. The same
+bounds hold for the mass in any $k$ intervals of length one more than the
+budget gap. A packing number captures arbitrary restrictions on the
+smaller army's menu. With $N$ equally likely tickets, a floor at each
+step of a scalar recursion gives the entire concentration frontier.
+For rational field values we identify exactly which ticket counts preserve
+the unrestricted value. In a game with packing number $m=3$,
+rounding that value down to the payoff lattice fails for $N=1,2$ by
+support alone and succeeds for $N=3,\ldots,6$. Seven is the smallest
+$N\ge m$ for which rounding fails in this game.
+\end{abstract}
+
+\section{The question}
+Suppose a player can secure a specified expected payoff. How predictable
+can that player's allocation be? A support bound answers only how many
+guesses suffice for certainty. We ask for the largest success probability
+with \emph{each} number of guesses. We also allow each guess to specify a
+short interval of allocations. The distinction matters because nearby
+allocations can be defeated together. For example, an observer who
+knows the lottery but has yet to see the draw can name $k$ allocations
+or $k$ ranges. The largest mass covered is the observer's best chance
+of success. We seek the most predictable lottery consistent with a
+payoff guarantee. The observer is a way to measure concentration and
+does not change the simultaneous game.
+
+The allocation problem goes back to Borel \cite{borel}. Gross and Wagner
+\cite{gross} and Roberson \cite{rob} developed the continuous game.
+Hart \cite{hart} connects discrete Blotto and General Lotto, where the
+resource restriction is in expectation. Dziubiński \cite{dz,dzb} studies
+asymmetric discrete Lotto and asymmetric Blotto. Here expenditure is
+fixed in every realization. Hortala-Vallve and Llorente-Saguer
+\cite{hort} study pure equilibria with heterogeneous preferences.
+The closest benchmarks are the two-field equilibrium analyses of
+Macdonell and Mastronardi \cite{mac} and Liang et al.\ \cite{liang}.
+We make no priority claim for ordinary two-field values, interval
+representations or geometric mixing.
+
+Liang et al.\ give a complete equilibrium characterization for their
+fully discrete case. In a constant-sum game every maximin lottery can
+be paired with any minimax response to form an equilibrium. Thus,
+where the game specifications agree, their characterization already
+identifies the candidate lotteries at the optimal target. Below that
+target, a securing lottery need not be an equilibrium strategy.
+Moreover, if no equilibrium lottery can be implemented with $N$ tickets,
+knowing the equilibrium set alone does not give the best attainable
+ticket payoff. We compute the concentration bounds at every target
+and the loss from restricting the denominator.
+
+Our question concerns the whole set of strategies meeting a target,
+including strictly suboptimal targets. It is related to the one-shot
+minimum entropy function studied by Valizadeh and Gohari \cite{vg}.
+The contribution proposed here is a simultaneous sharp bound for unions
+of intervals and for sorted probabilities, including a fixed ticket
+denominator and arbitrary missing allocations. The entropy formula follows
+from that stronger order statement. No claim of exhaustive bibliographic
+priority is intended.
+
+\section{Game and statement}
+Let the smaller army have $b\ge1$ units and the larger $b+d$, with
+$d\ge1$, all integers. They independently choose first-field allocations
+$X\in S\subseteq\{0,\dots,b\}$ and $j\in\{0,\dots,b+d\}$, respectively,
+and spend the rest on the second field. The nonempty menu $S$ is public.
+The field values are $0<a\le1$ and $1$. Ties go to the larger army.
+The smaller army maximizes its expected winnings and the larger minimizes
+them, equivalently maximizing its own share of $1+a$.
+We consider arbitrary probabilities or multiples of $1/N$ for the
+smaller army, where $N\ge1$ is integral. A ticket restriction applies to
+the final distribution. There is no additional random choice of ticket lists.
+
+Put $L=d+1$. For $j=y+d$ with $y\ge0$ the smaller army earns
+\[
+  1\quad(X<y),\qquad 0\quad(y\le X<y+L),\qquad a\quad(X\ge y+L).
+\]
+For $j<d$ the second field cannot be won and $j=d$ weakly reduces the
+smaller army's payoff. Write $T(y)=\Pp(X\ge y)$. A target $v\in[0,a]$
+is secured precisely when
+\begin{equation}\label{sec}
+ 1-T(y)+aT(y+L)\ge v \qquad(y=0,1,\ldots).
+\end{equation}
+For $y>b$ this is automatic. The response $j=d$ bounds the guarantee by
+$a$. Pure responses suffice by linearity.
+
+Let $m$ be the maximum size of an $L$-separated subset of $S$ (successive
+points differ by at least $L$). Set $c=1-v$ and define
+\begin{equation}\label{rec}
+ z_0=0,\qquad z_{i+1}=F(z_i),\qquad
+ F(t)=\begin{cases}
+ \min\{1,c+at\}&\text{arbitrary probabilities},\\
+ \min\{1,\lfloor N(c+at)\rfloor/N\}&\text{$N$ tickets}.
+ \end{cases}
+\end{equation}
+Thus \eqref{sec} reads $T(y)\le F(T(y+L))$ on the relevant lattice.
+For arbitrary probabilities put $G_k=\sum_{i=0}^{k-1}a^i$, including $G_0=0$.
+
+\begin{theorem}[Simultaneous concentration]\label{main}
+In either model the target is attainable exactly when $z_m=1$.
+Every securing lottery assigns mass at most $z_k$ to any union of $k$
+integer windows $[y,y+L)$ with nonnegative starts. In particular the
+sum of its $k$ largest atoms is at most $z_k$, padding with zeros.
+When feasible, choose any $L$-separated $x_1>\cdots>x_m$ in $S$ and put
+\[
+ \Pp(X=x_i)=z_i-z_{i-1}.
+\]
+This lottery secures $v$ and attains both maxima for every $k$.
+For arbitrary probabilities $z_k=\min\{1,cG_k\}$.
+\end{theorem}
+
+\section{Proof}
+\begin{lemma}\label{packing}
+The menu can be covered by $m$ length-$L$ windows with starts in $S$.
+For the full menu $m=1+\lfloor b/L\rfloor$.
+\end{lemma}
+\begin{proof}
+Start a window at the smallest uncovered point until none remain.
+The starts are $L$-separated, and each window covers at most one member
+of any $L$-separated set. These two inequalities give equality.
+On the full menu the starts are $0,L,2L,\ldots$ up to $b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On attainable masses $F$ is increasing in the weak sense and $F(t)-t$
+is nonincreasing. In the ticket case, increasing $t$ by $1/N$ increases
+the floor by at most one, since $a\le1$. Clipping preserves both
+properties. Thus $z_i$ is nondecreasing from zero and its increments
+are nonincreasing. In the unrestricted case iteration before clipping
+gives $cG_k$, and $c+a\ge1$ makes one absorbing.
+
+We bound any subset $E$ covered by $k$ windows by induction. For zero
+windows it is empty. Otherwise take the smallest start $y$ and write
+$A=\Pp(X\in E, X\ge y+L)$ and $B=T(y+L)$. The part counted by $A$
+is covered by the remaining windows, even if they overlap the first.
+Hence $A\le z_{k-1}$ and $A\le B$. The rest of $E$ lies in the first
+window. Consequently
+\[
+ \Pp(X\in E)\le A+T(y)-B
+ \le A+F(B)-B\le F(A)\le F(z_{k-1})=z_k.
+\]
+This is the step that allows arbitrary overlap. Taking $E=S$ and using
+Lemma~\ref{packing} proves necessity. Any $k$ points can be covered by
+$k$ windows starting at those points.
+
+For sufficiency, recall that $v\le a$, so $c+a\ge1$ and
+$\lfloor N(c+a)\rfloor\ge N$. Thus $F(1)=1$ in both models, including
+when $R(y+L)=m$ in the argument below. The proposed increments telescope to one and are
+admissible in either probability model. Let $R(y)$ count the selected
+points at least $y$. Then $T(y)=z_{R(y)}$. Separation gives
+$R(y)\le R(y+L)+1$, so
+\[
+ T(y)\le z_{R(y+L)+1}=F(T(y+L)).
+\]
+The first $k$ points for $k\le m$ have mass $z_k$ and can each be
+covered by one window. For $k\ge m$ the mass is one and stays there
+by monotonicity of the iterates. This proves simultaneous attainment.
+\end{proof}
+
+\section{Values and randomness}
+\begin{corollary}\label{value}
+With arbitrary probabilities the maximin payoff under a support cap
+$s\ge1$ is $1-1/G_{\min(s,m)}$. Without the cap this is the game value.
+With $N$ tickets and a support cap $s$, feasibility is equivalent to
+$z_{\min(s,m)}=1$.
+\end{corollary}
+\begin{proof}
+Cover the support by one window per atom and also by the menu cover.
+Conversely the construction has no further positive increments once the
+iterate reaches one. Solving $cG_{\min(s,m)}\ge1$ gives the formula.
+
+For a direct opposing certificate without a support cap, take the
+ascending greedy starts $y_1<\cdots<y_m$ of Lemma~\ref{packing} and
+play $j=y_i+d$ with probability $w_i=a^{i-1}/G_m$. For an allocation
+in block $i$ the expected payoff is
+$a\sum_{h<i}w_h+\sum_{h>i}w_h$. Moving to the next block changes it by
+$a w_i-w_{i+1}=0$. At the first block it equals $1-1/G_m$.
+\end{proof}
+
+The support-constrained guarantee concerns a player committing to a
+lottery against a best response. Such a constraint need not define a
+convex strategy set. In particular, positive security with arbitrary
+probabilities requires and suffices that $m\ge2$ and $s\ge2$.
+
+\begin{corollary}[Exact denominators]\label{denom}
+Let $a=u/q$ be in lowest terms. Define\[D=\sum_{i=0}^{m-1}u^i q^{m-1-i}.\] The unrestricted value
+$1-q^{m-1}/D$ survives the ticket restriction exactly when $D\mid N$.
+The ticket maximin payoff is the largest $h/(Nq)$, $0\le h\le Nu$
+integral, for which \eqref{rec} reaches one by step $m$.
+\end{corollary}
+\begin{proof}
+At the unrestricted value the unrounded iterates first reach one at
+step $m$. Any strict loss from a floor persists to that step because the
+unclipped affine map has positive slope and the reference iterates never
+exceed one. Thus $Nq^{m-1}/D$ must be integral already at the first step.
+Every prime dividing $q$ misses $D$ by reduction modulo that prime.
+Hence $D\mid N$. Conversely the optimal probabilities
+$u^{i-1}q^{m-i}/D$ are then implementable. The last assertion follows
+because every pure response has payoff on the indicated lattice and
+there are finitely many ticket lists.
+\end{proof}
+
+\paragraph{Entropy.}
+For either model the minimum Shannon entropy at a feasible target is
+$-\sum_{i=1}^m p_i\log_2 p_i$ with $p_i=z_i-z_{i-1}$ and $0\log_2 0=0$.
+Indeed, for any other sorted probability vector $r$ padded to the same
+length as $p$ (padding either as needed), the partial sums of $p-r$ are
+nonnegative and end at zero. For $f(t)=-(t+\epsilon)\log_2(t+\epsilon)$
+with $\epsilon>0$, concavity bounds $\sum_i(f(p_i)-f(r_i))$ above by
+$\sum_i f'(r_i)(p_i-r_i)$. Summation by parts makes this nonpositive
+since $f'(r_i)$ is nondecreasing in $i$. Let $\epsilon$ decrease to zero.
+Thus the same construction solves every target without optimizing
+entropy separately.
+
+\section{Sharp examples and scope}
+Take $b=4,d=1,a=2/3$ and the full menu. Here $L=2,m=3$ and the optimal
+probabilities at $4,2,0$ are $(9,6,4)/19$. The value is $10/19$.
+At the lower target $v=1/2$ the extremal vector is
+$(1/2,1/3,1/6)$, so two guesses can capture exactly $5/6$.
+
+Write $V_N$ for the ticket maximin and $B_N=\lfloor 30N/19\rfloor/(3N)$
+for the unrestricted value rounded down to the payoff lattice.
+For $N=1,2$ even the unrestricted-probability support bounds $0$ and
+$2/5$ fall below $B_1=1/3$ and $B_2=1/2$, respectively.
+For $N=3,4,5,6$ the ticket counts on $(4,2,0)$ can be
+$(1,1,1),(2,1,1),(2,2,1),(3,2,1)$, respectively. Direct comparison
+with each pure response gives $B_N$ in each case.
+Thus seven is the smallest $N\ge m=3$ with a strict gap, as we now
+verify. With seven tickets the payoff lattice suggests rounding $10/19$ down
+to $11/21$. The recursion in ticket counts gives
+\[
+\begin{array}{c|rrrr}
+ v & Nz_0 & Nz_1 & Nz_2 & Nz_3\\\hline
+ 11/21&0&3&5&6\\
+ 10/21&0&3&5&7
+\end{array}
+\]
+These targets are adjacent on the $1/21$ lattice. Thus the attainable
+maximum is $10/21$, witnessed by $(3,2,2)/7$. The gap need not persist
+at the next ticket count. Table~\ref{tickets} also distinguishes
+attaining $B_N$ from attaining $10/19$. By Corollary~\ref{denom},
+$D=9+6+4=19$, so only multiples of 19 achieve the latter.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact ticket value $V_N$ and rounded bound $B_N$ for $b=4$,
+$d=1$, $a=2/3$ and the full menu. The unrestricted value is $10/19$
+throughout. Only $N=19$ attains it in this range.}\label{tickets}
+\newcommand{\ticketrow}[3]{$#1$ & $#2$ & $#3$}
+\begin{tabular}{rrr@{\qquad\qquad}rrr}
+\toprule
+$N$ & $V_N$ & $B_N$ & $N$ & $V_N$ & $B_N$\\
+\midrule
+\ticketrow{1}{0}{1/3} & \ticketrow{14}{1/2}{11/21}\\
+\ticketrow{2}{1/3}{1/2} & \ticketrow{15}{23/45}{23/45}\\
+\ticketrow{3}{4/9}{4/9} & \ticketrow{16}{1/2}{25/48}\\
+\ticketrow{4}{1/2}{1/2} & \ticketrow{17}{26/51}{26/51}\\
+\ticketrow{5}{7/15}{7/15} & \ticketrow{18}{14/27}{14/27}\\
+\ticketrow{6}{1/2}{1/2} & \ticketrow{19}{10/19}{10/19}\\
+\ticketrow{7}{10/21}{11/21} & \ticketrow{20}{1/2}{31/60}\\
+\ticketrow{8}{1/2}{1/2} & \ticketrow{21}{32/63}{11/21}\\
+\ticketrow{9}{14/27}{14/27} & \ticketrow{22}{17/33}{17/33}\\
+\ticketrow{10}{1/2}{1/2} & \ticketrow{23}{12/23}{12/23}\\
+\ticketrow{11}{16/33}{17/33} & \ticketrow{24}{37/72}{37/72}\\
+\ticketrow{12}{1/2}{1/2} & \ticketrow{25}{13/25}{13/25}\\
+\ticketrow{13}{20/39}{20/39} & & &\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two menus $\{0,1,2\}$ and $\{0,2,4\}$ at these same budgets
+have equal cardinality yet give unrestricted values $2/5$ and $10/19$.
+Finally the pure choice $X=4$ puts all mass in one window and guarantees
+zero. At $b=d=1$ the full menu has $m=1$ and value zero, whereas
+$b=2,d=1$ gives $m=2$ and value $2/5$ for the same field weights.
+
+The tie rule is essential. With $b=d=1$ and both fields worth one,
+splitting ties gives value $1/2$ instead of zero. The larger army can
+play $(1,1)$ and the smaller can mix the two allocations equally,
+earning $1/2$ against the split and $3/4$ against either extreme.
+Neither arbitrary tie sharing nor additional fields nor a relaxation
+to expected budgets is covered.
+
+\section{Formal and finite checks}
+All names below are in namespace \texttt{Blotto}. The formalization
+uses rational masses and parameters. The paper's real-probability
+proof uses the same order inequalities. The reduction from battlefield
+payoffs to inequality~\eqref{sec} is proved only in prose. For
+Corollary~\ref{value}, Lean checks only the full-menu feasibility
+threshold without a support cap, expressed in terms of tails.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement or proof step & Lean declaration(s)\\
+\midrule
+Theorem~\ref{main}, covered subsets & \texttt{window\_bound}, \texttt{payoff\_bound}\\
+Monotonicity given $R(y)\le R(y+L)+1$ & \texttt{rank\_security}\\
+Full-menu grid steps and ranks & \texttt{grid\_step}, \texttt{grid\_attain}\\
+Geometric clipping & \texttt{cap\_formula}\\
+Uncapped full-menu tail threshold only & \texttt{grid\_iff}, \texttt{full\_threshold}\\
+Ticket covered subsets & \texttt{ticket\_bound}\\
+Ticket order and contraction & \texttt{ticket\_mono}, \texttt{ticket\_contract}\\
+Full-menu rounded tail criterion & \texttt{ticket\_threshold}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\texttt{Feasible} means an antitone normalized tail vanishing above $b$
+and satisfying the recursion inequality. Its conversion to masses by
+$T(x)-T(x+1)$ telescopes. In the rounded case the constructed tail has
+entries in $\{0,1/N,\dots,1\}$ because every iterate does. These
+translations, greedy packing, the separated lottery on arbitrary menus,
+the support-cap reduction, the minimax identification and opposing
+certificate, divisibility, entropy and examples are proved
+in prose. The rounded tail predicate alone does not impose integrality
+on every witness.
+
+The independent verifier evaluates raw field comparisons. It checks
+matching primal and dual certificates for every nonempty menu with
+$1\le b\le7$, $1\le d\le4$ and $a\in\{1,1/2,2/3,3/4\}$.
+For $b\le4$ it exhausts ticket multisets through seven tickets,
+checks all window unions at each lottery's guarantee, and compares all
+payoff lattice targets to the enumerated optimum. For Table~\ref{tickets} it separately
+enumerates all ticket multisets for $1\le N\le25$ and compares the
+printed entries to the raw matrix optima and lattice bounds.
+These checks cover finite instances only.
+
+\begin{thebibliography}{10}\small
+\bibitem{borel} É. Borel (1921). La théorie du jeu et les équations intégrales
+à noyau symétrique. \emph{C. R. Acad. Sci. Paris} 173, 1304--1308.
+\bibitem{gross} O. Gross and R. Wagner (1950). \emph{A Continuous Colonel
+Blotto Game}. RAND RM-408.
+\bibitem{rob} B. Roberson (2006). The Colonel Blotto game.
+\emph{Economic Theory} 29, 1--24.
+\bibitem{hart} S. Hart (2008). Discrete Colonel Blotto and General Lotto
+games. \emph{International Journal of Game Theory} 36, 441--460.
+\bibitem{dz} M. Dziubiński (2013). Non-symmetric discrete General Lotto
+games. \emph{International Journal of Game Theory} 42, 801--833.
+\bibitem{dzb} M. Dziubiński (2025). Non-symmetric discrete Colonel Blotto
+game. arXiv:2511.10827.
+\bibitem{hort} R. Hortala-Vallve and A. Llorente-Saguer (2012).
+Pure strategy Nash equilibria in non-zero sum colonel Blotto games.
+\emph{International Journal of Game Theory} 41, 331--343.
+\url{https://doi.org/10.1007/s00182-011-0288-4}.
+\bibitem{mac} S. T. Macdonell and N. Mastronardi (2015). Waging simple
+wars: a complete characterization of two-battlefield Blotto equilibria.
+\emph{Economic Theory} 58, 183--216.
+\bibitem{liang} D. Liang, Y. Wang, Z. Cao and X. Yang (2023).
+Discrete Colonel Blotto games with two battlefields.
+\emph{International Journal of Game Theory} 52, 1111--1151.
+\url{https://doi.org/10.1007/s00182-023-00853-4}.
+\bibitem{vg} M. Valizadeh and A. Gohari (2019). Playing games with bounded
+entropy. \emph{Games and Economic Behavior} 115, 363--380.
+\end{thebibliography}
+\end{document}
